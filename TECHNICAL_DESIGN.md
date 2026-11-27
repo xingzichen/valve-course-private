@@ -153,36 +153,36 @@ HealthKit 不向普通网页或 PWA 提供读取接口，因此技术上分为�
 
 ## 3. 技术栈基线
 
-| 层级          | 选择                    | 用途                                             |
-| ------------- | ----------------------- | ------------------------------------------------ |
-| Runtime       | Node.js 24 LTS          | API、Worker、构建工具                            |
-| 包管理        | pnpm Workspace          | Monorepo 依赖和脚本                              |
-| 前端框架      | Vue 3                   | 响应式 Web UI                                    |
-| 构建工具      | Vite                    | 开发、构建和静态资源                             |
-| 路由          | Vue Router              | 页面和访问控制                                   |
-| 客户端状态    | Pinia                   | UI 状态和临时交互状态                            |
-| 服务端状态    | TanStack Vue Query      | 请求缓存、失效和后台刷新                         |
-| UI 组件       | Element Plus            | 表单、对话框、上传、桌面表格                     |
-| 布局样式      | Tailwind CSS            | Mobile-first 布局和响应式规则                    |
-| 表单          | vee-validate + Zod      | 前端表单校验                                     |
-| 图表          | Apache ECharts          | 超声、INR、症状和生命体征趋势                    |
-| API 客户端    | OpenAPI Generator/Orval | 从 OpenAPI 生成类型化请求代码                    |
-| iPhone 同步桥 | SwiftUI + HealthKit     | Apple Health 授权、增量读取和本地队列            |
-| iOS 快捷操作  | App Intents             | Siri、快捷指令、小组件和操作按钮入口             |
-| 后端框架      | NestJS                  | 模块化 API 和 Worker                             |
-| HTTP Adapter  | Fastify                 | HTTP 运行时                                      |
-| ORM           | TypeORM                 | PostgreSQL 映射、事务和迁移                      |
-| 数据库        | PostgreSQL 18           | 业务数据、审计和检索元数据                       |
-| 向量扩展      | pgvector                | 文档 Embedding 和相似度检索                      |
-| 队列          | BullMQ                  | 多模态识别、可选 OCR、Embedding、AI 和导出任务   |
-| 队列存储      | Redis 或 Valkey         | Job、重试、延迟任务和锁                          |
-| 文件存储      | NAS 本地卷              | 原始医疗附件和导出文件                           |
-| 模型服务      | oMLX                    | Qwen3.8-27B-6bit 多模态模型、Embedding、Reranker |
-| 反向代理      | Caddy                   | HTTPS、静态资源和 API 路由                       |
-| API 测试      | Jest + Supertest        | 单元和集成测试                                   |
-| 前端测试      | Vitest + Vue Test Utils | 组件和组合函数测试                               |
-| 端到端测试    | Playwright              | 手机、平板和 PC 工作流                           |
-| 日志          | Pino                    | 结构化日志和敏感字段脱敏                         |
+| 层级          | 选择                    | 用途                                                                       |
+| ------------- | ----------------------- | -------------------------------------------------------------------------- |
+| Runtime       | Node.js 24 LTS          | API、Worker、构建工具                                                      |
+| 包管理        | pnpm Workspace          | Monorepo 依赖和脚本                                                        |
+| 前端框架      | Vue 3                   | 响应式 Web UI                                                              |
+| 构建工具      | Vite                    | 开发、构建和静态资源                                                       |
+| 路由          | Vue Router              | 页面和访问控制                                                             |
+| 客户端状态    | Pinia                   | UI 状态和临时交互状态                                                      |
+| 服务端状态    | TanStack Vue Query      | 请求缓存、失效和后台刷新                                                   |
+| UI 组件       | Element Plus            | 表单、对话框、上传、桌面表格                                               |
+| 布局样式      | Tailwind CSS            | Mobile-first 布局和响应式规则                                              |
+| 表单          | vee-validate + Zod      | 前端表单校验                                                               |
+| 图表          | Apache ECharts          | 超声、INR、症状和生命体征趋势                                              |
+| API 客户端    | OpenAPI Generator/Orval | 从 OpenAPI 生成类型化请求代码                                              |
+| iPhone 同步桥 | SwiftUI + HealthKit     | Apple Health 授权、增量读取和本地队列                                      |
+| iOS 快捷操作  | App Intents             | Siri、快捷指令、小组件和操作按钮入口                                       |
+| 后端框架      | NestJS                  | 模块化 API 和 Worker                                                       |
+| HTTP Adapter  | Fastify                 | HTTP 运行时                                                                |
+| ORM           | TypeORM                 | PostgreSQL 映射、事务和迁移                                                |
+| 数据库        | PostgreSQL 18           | 业务数据、审计和检索元数据                                                 |
+| 向量扩展      | pgvector                | 文档 Embedding 和相似度检索                                                |
+| 队列          | BullMQ                  | 多模态识别、可选 OCR、Embedding、AI 和导出任务                             |
+| 队列存储      | Redis 或 Valkey         | Job、重试、延迟任务和锁                                                    |
+| 文件存储      | NAS 本地卷              | 原始医疗附件和导出文件                                                     |
+| 模型服务      | oMLX                    | NVIDIA Nemotron 3.5 Bolt 74B A9B MLX 4-bit 多模态模型、Embedding、Reranker |
+| 反向代理      | Caddy                   | HTTPS、静态资源和 API 路由                                                 |
+| API 测试      | Jest + Supertest        | 单元和集成测试                                                             |
+| 前端测试      | Vitest + Vue Test Utils | 组件和组合函数测试                                                         |
+| 端到端测试    | Playwright              | 手机、平板和 PC 工作流                                                     |
+| 日志          | Pino                    | 结构化日志和敏感字段脱敏                                                   |
 
 所有依赖在实施阶段锁定精确版本并提交 `pnpm-lock.yaml`。容器镜像除版本标签外，应在稳定部署后记录镜像 Digest。
 
@@ -221,7 +221,7 @@ Apple Watch → Apple Health → SwiftUI iPhone 同步桥
                           ▼
 ┌──────────────────── Apple Silicon Mac ──────────────────────┐
 │ oMLX                                                        │
-│ ├── Qwen3.8-27B-6bit（文字 + 图片）                          │
+│ ├── NVIDIA-Nemotron-3.5-Bolt-74B-A9B-MLX-4bit（文字 + 图片） │
 │ ├── Embedding Model                                         │
 │ └── Reranker（按实际配置）                                   │
 └────────────────────────────────────────────────────────────┘
@@ -804,7 +804,7 @@ verification_status
 
 ### 8.9 图像知识单元
 
-Qwen3.8-27B-6bit 可以直接处理图片，因此知识库除文本 Chunk 外，还应支持图像引用：
+NVIDIA Nemotron 3.5 Bolt 74B A9B MLX 4-bit 可以直接处理图片，因此知识库除文本 Chunk 外，还应支持图像引用：
 
 - PDF 每页生成受控分辨率的页面图像。
 - 报告表格、结论区和医嘱区可生成裁剪图像区域。
@@ -953,8 +953,8 @@ SSE Payload 不包含完整报告内容，只传 Job ID、状态、简短消息�
 5. 写入 Document 元数据
 6. 创建 document.process Job
 7. Worker 生成页图和预览
-8. Qwen3.8-27B-6bit 读取页面图片并完成文档分类
-9. Qwen 按 JSON Schema 提取正文、表格和字段
+8. NVIDIA Nemotron 3.5 Bolt 74B A9B MLX 4-bit 读取页面图片并完成文档分类
+9. Nemotron 按 JSON Schema 提取正文、表格和字段
 10. 对高风险字段执行局部裁剪二次视觉读取
 11. 规则校验日期、数值、单位和剂量
 12. 在需要坐标、全文检索或识别分歧时调用可选 OCR 校验
@@ -973,7 +973,7 @@ SSE Payload 不包含完整报告内容，只传 Job ID、状态、简短消息�
 
 ### 10.3 多模态图片处理策略
 
-Qwen3.8-27B-6bit 作为首期主视觉模型。后端同时保留抽象接口：
+NVIDIA Nemotron 3.5 Bolt 74B A9B MLX 4-bit 作为主视觉模型。后端同时保留抽象接口：
 
 ```text
 VisionProvider.analyzePage(image, schema) → structuredResult
@@ -985,7 +985,7 @@ extractText(file, options) → pages[]
 首期流程：
 
 1. PDF 渲染成页面图片，原始图片保持原方向并生成校正预览。
-2. Qwen 对整页进行分类、转写和结构化提取。
+2. Nemotron 对整页进行分类、转写和结构化提取。
 3. 对药名、剂量、INR、MVA、平均跨瓣压差、SPAP 和日期裁剪局部区域，再执行第二次视觉读取。
 4. 两次结果不一致时标记为 `REVIEW_REQUIRED`，不得自动选择其中一个。
 5. 用户在原图上确认关键字段。
@@ -995,7 +995,7 @@ extractText(file, options) → pages[]
 
 - 需要稳定的文字坐标和版面区域。
 - 需要对长文档建立更完整的全文索引。
-- Qwen 对密集表格、小字号或低清晰度报告识别不稳定。
+- Nemotron 对密集表格、小字号或低清晰度报告识别不稳定。
 - 需要使用不同模型对高风险字段进行交叉验证。
 
 不能把“模型支持图片”理解为“识别结果无需人工确认”。视觉提取、局部复核和用户确认仍是三个独立步骤。
@@ -1020,7 +1020,7 @@ ECG PDF 与普通文档共用上传安全链路，但在分类后进入专用流
 ```text
 Apple Health 导出 ECG PDF
   → 文件哈希和 PDF 原件保存
-  → Qwen 识别标题、采集时间、平均心率、Apple 分类和症状
+  → Nemotron 识别标题、采集时间、平均心率、Apple 分类和症状
   → 用户对照 PDF 确认
   → 创建 ECGRecord + TimelineEvent
   → 关联同一时间窗的症状、用药和活动记录
@@ -1148,7 +1148,7 @@ oMLX Adapter 负责：
 - 流式响应解析。
 - 超时、取消和重试。
 - Usage、耗时和模型版本记录。
-- Qwen3.8-27B-6bit 的文字/图片输入统一封装。
+- NVIDIA Nemotron 3.5 Bolt 74B A9B MLX 4-bit 的文字/图片输入统一封装。
 - 页面图片数量、分辨率、Token 和并发限制。
 
 领域模块不得直接引用 oMLX SDK 或 URL。
@@ -1164,7 +1164,7 @@ oMLX Adapter 负责：
   → 文档块向量检索
   → Reranker
   → 构建带来源上下文包
-  → Qwen 主分析
+  → Nemotron 主分析
   → 结构化输出校验
   → 独立审查 Pass
   → 确定性输出规则检查
@@ -1200,7 +1200,7 @@ oMLX Adapter 负责：
 
 检索结果必须携带：`collection`、`sourceType`、`sourceId`、`patientSpecific`、`verificationStatus`、页码/区域和时间。低等级来源不能仅靠相似度分数排到正式医嘱之前。
 
-当文本提取不足以确认表格或版面信息时，RAG Context 可以附加命中的页面图像或裁剪区域，由 Qwen3.8-27B-6bit 在回答前再次查看原图。
+当文本提取不足以确认表格或版面信息时，RAG Context 可以附加命中的页面图像或裁剪区域，由 NVIDIA Nemotron 3.5 Bolt 74B A9B MLX 4-bit 在回答前再次查看原图。
 
 ### 11.5 Prompt 版本
 
@@ -1771,7 +1771,7 @@ Playwright 至少覆盖：
 - Document、Extraction 和 Worker。
 - 文件流式上传、哈希、重复检测和安全限制。
 - PDF 页渲染、图片预览和文档核对界面。
-- Qwen3.8-27B-6bit 多模态 Adapter 和页面/区域视觉读取。
+- NVIDIA Nemotron 3.5 Bolt 74B A9B MLX 4-bit 多模态 Adapter 和页面/区域视觉读取。
 - 可选 OCR Provider 接口，不强制首期部署 OCR Sidecar。
 - 高风险字段整页读取与局部裁剪复核。
 - Apple ECG PDF、房颤历史 PDF 和用药列表 PDF 专用分类与提取 Schema。
@@ -1929,7 +1929,7 @@ Playwright 至少覆盖：
 | ADR-011 | 临床硬门槛使用确定性版本化规则                               | 接受 |
 | ADR-012 | 单患者早期使用 pgvector 精确检索                             | 接受 |
 | ADR-013 | 结构化数据库与分层知识库并存                                 | 接受 |
-| ADR-014 | Qwen3.8-27B-6bit 作为首期主视觉模型                          | 接受 |
+| ADR-014 | NVIDIA Nemotron 3.5 Bolt 74B A9B MLX 4-bit 作为主视觉模型    | 接受 |
 | ADR-015 | 独立 OCR 为可选校验组件，不是首期必需服务                    | 接受 |
 | ADR-016 | Apple ECG 文件导入进入核心文档阶段                           | 接受 |
 | ADR-017 | HealthKit 自动同步使用最小 SwiftUI iPhone 同步桥             | 接受 |
@@ -1943,9 +1943,9 @@ Playwright 至少覆盖：
 - NAS 可用内存、Docker 版本和卷路径。
 - 是否支持硬件加密卷或全盘加密。
 - oMLX Mac 的固定 IP、端口和 API Key 配置。
-- Qwen3.8-27B-6bit 的精确模型文件指纹、Chat Template 和图片输入参数。
+- NVIDIA Nemotron 3.5 Bolt 74B A9B MLX 4-bit 的精确模型文件指纹、Chat Template 和图片输入参数。
 - Embedding 和 Reranker 的模型与向量维度。
-- 真实医疗报告样本中，Qwen 图片识别是否需要独立 OCR Sidecar 做坐标定位或交叉校验。
+- 真实医疗报告样本中，Nemotron 图片识别是否需要独立 OCR Sidecar 做坐标定位或交叉校验。
 - 是否采用 Tailscale/WireGuard 远程访问。
 - 原始资料总量和最大单文件尺寸。
 - 医生给出的个体警戒阈值。
@@ -1974,7 +1974,7 @@ Playwright 至少覆盖：
 - [pgvector](https://github.com/pgvector/pgvector)
 - [Node.js 发布与 LTS](https://nodejs.org/en/about/previous-releases)
 - [PostgreSQL 版本支持策略](https://www.postgresql.org/support/versioning/)
-- [Qwen3.8-27B 官方模型说明](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/README.md)
+- [NVIDIA Nemotron 3.5 Bolt 74B A9B MLX 4-bit 模型说明](https://huggingface.co/Duckets/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-MLX-4bit)
 - [oMLX](https://github.com/jundot/omlx/blob/main/README.md)
 - [Apple HealthKit](https://developer.apple.com/documentation/healthkit/)
 - [HKElectrocardiogram 与原始电压读取](https://developer.apple.com/documentation/healthkit/hkelectrocardiogram)

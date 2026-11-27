@@ -64,7 +64,7 @@
 - 默认通过家庭局域网或 VPN 访问。
 - NAS 负责 Web、API、数据库、文件和任务服务。
 - oMLX 运行在同一局域网内的 Apple Silicon Mac，并通过受限 API 提供模型服务。
-- 后端使用 Qwen3.8-27B-6bit 作为首期文字与图片推理模型。
+- 后端使用 `Duckets/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-MLX-4bit` 作为文字与图片推理模型。
 - 大模型被视为不可信推理组件，不能直接修改已确认医疗事实或执行计划。
 - 患者使用与 Apple Watch 配对的 iPhone；具体手表型号、系统版本和地区功能可用性在实施前确认。
 
@@ -241,7 +241,7 @@
 ```text
 上传原件
   → 文件安全检查
-  → Qwen 多模态视觉识别
+  → Nemotron 多模态视觉识别
   → 必要时 OCR/规则交叉校验
   → 文档分类
   → 字段和表格提取
@@ -645,7 +645,7 @@ Apple Watch ECG 是单导联记录。系统不得声称它能够排除心肌梗�
 ### 8.3 文档提取
 
 - 数值、单位、日期和药名提取应优先使用结构化 Schema。
-- Qwen3.8-27B-6bit 直接读取 PDF 页面图像或上传图片，作为首期主要识别能力。
+- NVIDIA Nemotron 3.5 Bolt 74B A9B MLX 4-bit 直接读取 PDF 页面图像或上传图片，作为主要识别能力。
 - 对药名、剂量、INR、MVA、压差、肺动脉压力和日期等高风险字段，应执行整页识别与局部裁剪复核。
 - 独立 OCR 为可选校验组件，用于文字坐标、全文索引、密集表格、小字号或与视觉模型交叉验证；首期不强制部署。
 - 视觉模型、OCR 或规则结果不一致时，应进入待确认状态，不得自动选择其中一个结果。
@@ -753,7 +753,7 @@ NAS Docker Compose
         ▼
 Apple Silicon Mac
 └── oMLX
-    ├── Qwen3.8-27B-6bit（文字 + 图片）
+    ├── NVIDIA-Nemotron-3.5-Bolt-74B-A9B-MLX-4bit（文字 + 图片）
     ├── Embedding Model
     └── Reranker / 可选 OCR Model
 ```
@@ -865,7 +865,7 @@ Apple Silicon Mac
 
 - PDF、图片和手机拍照上传。
 - 文档分类。
-- Qwen3.8-27B-6bit 页面/图片识别、表格识别和结构化 Schema 提取。
+- NVIDIA Nemotron 3.5 Bolt 74B A9B MLX 4-bit 页面/图片识别、表格识别和结构化 Schema 提取。
 - 高风险字段的整页识别与局部裁剪复核。
 - 可选 OCR Provider 接口和按需交叉校验。
 - 原件与提取结果并排核对。
@@ -1099,7 +1099,7 @@ Apple Silicon Mac
 - [WHO：社交媒体可信健康信息来源原则](https://www.who.int/teams/digital-health-and-innovation/digital-channels/global-principles-for-identifying-credible-sources-of-health-information-on-social-media)
 - [2025 ESC/EACTS 瓣膜性心脏病管理指南](https://academic.oup.com/eurheartj/article/46/44/4635/8234488)
 - [INVICTUS：风湿性心脏病相关房颤中利伐沙班与维生素 K 拮抗剂比较](https://www.nejm.org/doi/full/10.1056/NEJMoa2209051)
-- [Qwen3.8-27B 官方模型说明](https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/README.md)
+- [NVIDIA Nemotron 3.5 Bolt 74B A9B MLX 4-bit 模型说明](https://huggingface.co/Duckets/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-MLX-4bit)
 - [oMLX 官方说明](https://github.com/jundot/omlx/blob/main/README.md)
 - [Apple HealthKit](https://developer.apple.com/documentation/healthkit/)
 - [Apple HealthKit ECG 数据接口](https://developer.apple.com/documentation/healthkit/hkelectrocardiogram)

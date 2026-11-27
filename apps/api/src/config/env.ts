@@ -15,7 +15,7 @@ export const envSchema = z.object({
   SESSION_TTL_DAYS: z.coerce.number().int().min(1).max(365).default(30),
   OMLX_BASE_URL: z.string().url().default('http://localhost:5008/v1'),
   OMLX_API_KEY: z.string().default(''),
-  OMLX_CHAT_MODEL: z.string().default('Qwen3.8-27B-6bit'),
+  OMLX_CHAT_MODEL: z.string().default('Duckets/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-MLX-4bit'),
   OMLX_TIMEOUT_MS: z.coerce.number().int().positive().default(1_200_000)
 });
 

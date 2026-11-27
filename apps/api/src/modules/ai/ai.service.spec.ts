@@ -9,7 +9,9 @@ describe('AiService deterministic safety gate', () => {
       )
     };
     const queue = { add: jest.fn() };
-    const config = { get: jest.fn(() => 'Qwen3.8-27B-6bit') };
+    const config = {
+      get: jest.fn(() => 'Duckets/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-MLX-4bit')
+    };
     const service = new AiService(repository as never, queue as never, config as never);
 
     const result = await service.create({
