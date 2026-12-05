@@ -110,7 +110,7 @@ onUnmounted(() => {
         <strong>不要等待 AI：请立即联系 120 或尽快前往急诊。</strong>
       </div>
       <label><span>问题</span><textarea v-model="question" rows="8" required /></label
-      ><button class="primary wide">交给本地 Nemotron 分析</button
+      ><button class="primary wide">交给本地AI分析</button
       ><small>不会自动执行医疗动作；如资料不足，会列出待确认项。</small>
     </form>
     <section class="panel">
